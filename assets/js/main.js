@@ -379,13 +379,17 @@
     if (CFG.endpoint) {
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true;
-      fetch(CFG.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ subject: subject, name: f.name.value.trim(), contact: c, message: lastText })
-      }).then(function (r) {
+      // FormData და არა JSON: ასე ბრაუზერი წინასწარ შემოწმებას (preflight) აღარ აკეთებს
+      var data = new FormData();
+      var fields = { access_key: CFG.accessKey, subject: subject, from_name: 'winnger', name: f.name.value.trim(), contact: c, message: lastText };
+      if (c.indexOf('@') > -1) fields.email = c;
+      Object.keys(fields).forEach(function (k) { data.append(k, fields[k]); });
+      fetch(CFG.endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: data }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        finish('ok');
+        return r.json().then(function (d) {
+          if (d && d.success === false) throw new Error(d.message);
+          finish('ok');
+        });
       }).catch(function () { note.textContent = t('form.failed'); })
         .then(function () { btn.disabled = false; });
     } else if (CFG.email) {
