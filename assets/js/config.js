@@ -4,5 +4,5 @@
    ორივე ცარიელია = საცდელი რეჟიმი, არაფერი იგზავნება. */
 window.WINNGER_CONFIG = {
   endpoint: '',
-  email: ''
+  email: 'winngerdev@gmail.com'
 };

@@ -236,6 +236,20 @@ html[lang="ka"] .hero h1 em{font-style:normal}
 /* ---------- contact ---------- */
 .contact{background:var(--coral);padding:clamp(90px,11vw,170px) var(--pad)}
 .contact .head p{color:var(--plum)}
+.ways{max-width:980px;margin:0 auto 56px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ways li{display:flex}
+.way{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:24px 22px 20px;background:var(--paper);color:var(--plum);border-radius:16px;text-decoration:none;box-shadow:0 30px 44px -32px rgba(36,11,24,.75);transform:rotate(-2deg);transition:transform .5s var(--ease),background .35s,color .35s}
+.way-wa{transform:rotate(1.2deg) translateY(10px)}
+.way-tg{transform:rotate(-.8deg)}
+.way:hover,.way:focus-visible{transform:rotate(0deg) translateY(-8px);background:var(--plum);color:var(--paper)}
+.way svg{width:34px;height:34px;fill:none;stroke:var(--coral);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.way small{font-size:12.5px;font-weight:600;opacity:.65}
+.way strong{font-family:var(--serif);font-weight:300;font-stretch:80%;font-size:clamp(24px,2.3vw,30px);line-height:1.25;margin:2px 0 8px}
+.way>span{font-size:14px;line-height:1.5;opacity:.8}
+.way b{align-self:stretch;margin-top:auto;padding-top:14px;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.way b::before{content:"";display:block;border-top:1.5px dashed color-mix(in srgb,currentColor 28%,transparent);margin-bottom:12px}
+.way>span{margin-bottom:6px;overflow-wrap:anywhere}
+@media (max-width:760px){.ways{grid-template-columns:1fr;gap:14px;margin-bottom:40px}.way,.way-wa,.way-tg{transform:none}.way{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-content:start;padding:16px 18px 14px}.way svg{width:30px;height:30px;grid-row:1/span 4;margin:2px 0 0}.way small,.way strong,.way>span,.way b{grid-column:2}.way strong{font-size:22px}.way b{padding-top:6px}.way b::before{margin-bottom:8px}}
 .desk{max-width:980px;margin:0 auto;perspective:1600px}
 .letter,.sent{background:var(--paper);border-radius:6px;padding:clamp(24px,5vw,68px);box-shadow:0 50px 80px -50px rgba(36,11,24,.65),12px 12px 0 -1px rgba(36,11,24,.14)}
 .letter{transition:transform .8s var(--ease),opacity .6s;transform-origin:80% 0}
