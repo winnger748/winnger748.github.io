@@ -3,6 +3,9 @@
   var D = window.WINNGER, T = window.I18N, CFG = window.WINNGER_CONFIG;
   var LANGS = ['ka', 'en', 'ru'];
   var L = 0;
+  // /ka/ /en/ /ru/ გვერდები ერთი საფეხურით ღრმად დევს და თავისი ენა აქვს
+  var ROOT = document.documentElement.getAttribute('data-root') || '';
+  var PAGE_LANG = document.documentElement.getAttribute('data-page-lang') || '';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
   var all = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -152,7 +155,7 @@
 
     var onSale = D.systems.filter(function (s) { return s.price && s.buy; });
     $('shelf').innerHTML = onSale.length ? onSale.map(function (s) {
-      var art = s.image ? '<img src="' + s.image + '" alt="" loading="lazy">' : '';
+      var art = s.image ? '<img src="' + ROOT + s.image + '" alt="" loading="lazy">' : '';
       var foot = '<span class="price">' + esc(s.price) + '</span><span class="actions">' +
         (s.demo ? '<a class="link" href="' + s.demo + '" target="_blank" rel="noopener">' + esc(t('sys.demo')) + '</a>' : '') +
         '<a class="link" href="' + s.buy + '" target="_blank" rel="noopener">' + esc(t('sys.buy')) + '</a></span>';
@@ -180,7 +183,7 @@
 
   function windowShot(item) {
     return '<span class="win"><span class="win-bar"><i></i><i></i><i></i><b>' + esc(item.site) + '</b></span>' +
-      '<img src="' + item.image + '" width="1440" height="900" alt="' + esc(item.name) + '" loading="lazy"></span>';
+      '<img src="' + ROOT + item.image + '" width="1440" height="900" alt="' + esc(item.name) + '" loading="lazy"></span>';
   }
 
   /* DOMEX-ის ოჯახი: ერთი ბრაუზერის ფანჯარა, ხუთი ტაბი */
@@ -207,7 +210,7 @@
     all('a', view).forEach(function (a) { a.href = f.url; });
     view.querySelector('.win-bar b').textContent = f.site;
     var img = view.querySelector('img');
-    img.src = f.image; img.alt = f.name;
+    img.src = ROOT + f.image; img.alt = f.name;
     view.querySelector('.fam-note span').textContent = f.text[L];
   }
 
@@ -238,6 +241,7 @@
   function initialLang() {
     var q = new URLSearchParams(location.search).get('lang');
     if (LANGS.indexOf(q) > -1) return q;
+    if (LANGS.indexOf(PAGE_LANG) > -1) return PAGE_LANG;
     try { var s = localStorage.getItem('winnger-lang'); if (LANGS.indexOf(s) > -1) return s; } catch (e) {}
     var nav = (navigator.language || '').slice(0, 2);
     if (nav === 'ru' || nav === 'ka') return nav;
@@ -246,7 +250,12 @@
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
     return zone === 'Asia/Tbilisi' ? 'ka' : 'en';
   }
-  all('[data-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); }); });
+  all('[data-lang]').forEach(function (b) { b.addEventListener('click', function () {
+    var code = b.getAttribute('data-lang');
+    setLang(code, true);
+    // ენის გვერდზე მისამართიც ენას მიჰყვება (ფაილიდან გახსნისას ბრაუზერი ამას არ უშვებს)
+    if (PAGE_LANG) { try { history.replaceState(null, '', '../' + code + '/' + location.hash); } catch (e) {} }
+  }); });
 
   /* ================= სქროლი ================= */
   var header = $('top'), nav = $('nav'), burger = $('burger'), lastY = 0, ticking = false;
@@ -306,7 +315,7 @@
   function openCase(i) {
     var c = D.projects[i];
     var metrics = c.metrics ? '<div class="metrics">' + c.metrics.map(function (m) { return '<div><b>' + esc(m[0]) + '</b><span>' + p(m[1]) + '</span></div>'; }).join('') + '</div>' : '';
-    $('dlg-body').innerHTML = '<img class="dlg-art" src="' + c.image + '" alt="">' +
+    $('dlg-body').innerHTML = '<img class="dlg-art" src="' + ROOT + c.image + '" alt="">' +
       '<div class="dlg-in"><p class="case-kind">' + p(c.kind) + '</p><h3 id="dlg-title">' + esc(c.name) + '</h3><p>' + p(c.summary) + '</p>' + (c.quote ? quoteBlock(c.quote) : '') + metrics +
       '<h4>' + esc(t('work.inside')) + '</h4><ul class="dlg-list">' + c.points.map(function (x) { return '<li>' + p(x) + '</li>'; }).join('') + '</ul>' +
       '<div class="actions" style="margin-top:34px"><a class="btn btn-plum" href="' + c.url + '" target="_blank" rel="noopener">' + esc(t('work.visit').replace(' ↗', '')) + '</a></div></div>';
