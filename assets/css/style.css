@@ -250,6 +250,7 @@ html[lang="ka"] .hero h1 em{font-style:normal}
 .way b::before{content:"";display:block;border-top:1.5px dashed color-mix(in srgb,currentColor 28%,transparent);margin-bottom:12px}
 .way>span{margin-bottom:6px;overflow-wrap:anywhere}
 @media (max-width:760px){.ways{grid-template-columns:1fr;gap:14px;margin-bottom:40px}.way,.way-wa,.way-tg{transform:none}.way{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:14px;align-content:start;padding:16px 18px 14px}.way svg{width:30px;height:30px;grid-row:1/span 4;margin:2px 0 0}.way small,.way strong,.way>span,.way b{grid-column:2}.way strong{font-size:22px}.way b{padding-top:6px}.way b::before{margin-bottom:8px}}
+.sent [hidden]{display:none}
 .desk{max-width:980px;margin:0 auto;perspective:1600px}
 .letter,.sent{background:var(--paper);border-radius:6px;padding:clamp(24px,5vw,68px);box-shadow:0 50px 80px -50px rgba(36,11,24,.65),12px 12px 0 -1px rgba(36,11,24,.14)}
 .letter{transition:transform .8s var(--ease),opacity .6s;transform-origin:80% 0}

@@ -233,6 +233,7 @@
     if (save) { try { localStorage.setItem('winnger-lang', LANGS[L]); } catch (e) {} }
     $('form-note').textContent = '';
     render();
+    if (sentTexts) sentTexts();
   }
   function initialLang() {
     var q = new URLSearchParams(location.search).get('lang');
@@ -331,7 +332,15 @@
   });
 
   /* ================= წერილი ================= */
-  var form = $('letter'), sent = $('sent'), note = $('form-note'), lastText = '';
+  var form = $('letter'), sent = $('sent'), note = $('form-note'), lastText = '', sentKind = '';
+  // გაგზავნის შემდეგი ეკრანი ენის შეცვლისასაც უნდა გადაითარგმნოს
+  function sentTexts() {
+    if (!sentKind) return;
+    $('sent-title').textContent = t('form.' + sentKind + 'Title');
+    $('sent-text').textContent = t('form.' + sentKind + 'Text');
+    $('copy-msg').textContent = t('form.copy');
+    $('again').textContent = t('form.again');
+  }
   function compose() {
     var f = form.elements;
     var needs = all('#chips input:checked').map(function (i) { return D.needs[+i.value][L]; }).join(', ');
@@ -347,11 +356,9 @@
   function finish(kind) {
     var show = function () {
       form.hidden = true; form.classList.remove('fly');
-      $('sent-title').textContent = t('form.' + kind + 'Title');
-      $('sent-text').textContent = t('form.' + kind + 'Text');
+      sentKind = kind;
       $('copy-msg').hidden = kind === 'ok';
-      $('copy-msg').textContent = t('form.copy');
-      $('again').textContent = t('form.again');
+      sentTexts();
       sent.hidden = false;
       sent.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     };
