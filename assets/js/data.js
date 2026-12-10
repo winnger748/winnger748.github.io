@@ -109,20 +109,26 @@ window.WINNGER = {
     },
     {
       name: 'Nital.app',
+      long: true,
       url: 'https://www.nital.app',
       site: 'nital.app',
       image: 'assets/shots/nital.webp',
       bg: '#A8C5DA',
       fg: '#240B18',
-      kind: ['ონლაინ ინსტრუმენტი', 'Online tool', 'Онлайн-инструмент'],
-      summary: ['TikTok-ის ღილაკები თქვენს ტიტრებს აღარ გადაეფარება. ვიდეოს ატვირთვამდე ამოწმებთ და არა ასი ნახვის შემდეგ', 'No more TikTok buttons sitting on your captions. You check the video before posting, not after a hundred views', 'Кнопки TikTok больше не залезут на ваши титры. Проверяете видео до публикации, а не после сотни просмотров'],
-      tags: ['TikTok', 'Reels', 'Shorts'],
+      kind: ['Print-on-demand ცნობარი და ხელსაწყოები', 'Print-on-demand reference and tools', 'Справочник и инструменты для print-on-demand'],
+      summary: ['ერთსა და იმავე მაისურს სხვადასხვა პლატფორმაზე ბეჭდვის განსხვავებული ზომები აქვს. აქ ყველა ზუსტი მონაცემი თავისი წყაროთი და თარიღითაა თავმოყრილი, ასე რომ, ზეპირად ვარაუდი აღარ მოგიწევთ', 'The same T-shirt has a different print area at every provider. Here the exact size sits next to its source and date, so guessing is retired', 'У одной и той же футболки у каждого провайдера своя область печати. Здесь точный размер лежит рядом с источником и датой, так что гадать не придётся'],
+      tags: ['Astro', 'TypeScript', 'Canvas', 'SEO'],
+      metrics: [
+        ['55', ['გვერდი', 'pages', 'страниц']],
+        ['6', ['უფასო ხელსაწყო', 'free tools', 'бесплатных инструментов']],
+        ['5', ['პლატფორმა', 'providers', 'провайдеров']]
+      ],
       points: [
-        ['TikTok, Instagram Reels, YouTube Shorts, Snapchat და Facebook Reels', 'TikTok, Instagram Reels, YouTube Shorts, Snapchat, and Facebook Reels', 'TikTok, Instagram Reels, YouTube Shorts, Snapchat и Facebook Reels'],
-        ['ატვირთეთ ვიდეო ან ფოტო და ნახეთ ტელეფონის ჩარჩოში', 'Drop in a video or photo and preview it inside a phone frame', 'Загрузите видео или фото и посмотрите в рамке телефона'],
-        ['საშიში ზონები, სადაც ინტერფეისი ტექსტს შეგიჭამთ', 'Danger zones, where the app will eat your text', 'Опасные зоны, где интерфейс съест ваш текст'],
-        ['ბადე, მუქი ინტერფეისი და Apple-ის notch', 'Grid, dark UI, and Apple notch toggles', 'Сетка, тёмный интерфейс и «чёлка» Apple'],
-        ['გამჭვირვალე PNG შაბლონები CapCut-ისა და Premiere Pro-სთვის', 'Transparent PNG overlays for CapCut and Premiere Pro', 'Прозрачные PNG-шаблоны для CapCut и Premiere Pro']
+        ['10 პროდუქტი და 5 პლატფორმა: ყველა ციფრს თან ახლავს წყაროს ბმული და განახლების თარიღი', '10 products and 5 providers: every number has a source link and a date', '10 продуктов и 5 провайдеров: у каждой цифры есть ссылка на источник и дата'],
+        ['6 უფასო ინსტრუმენტი პირდაპირ ბრაუზერში: DPI კალკულატორი, ფოტოს ზომის შესაცვლელი, მაისურზე დიზაინის მოსარგები (Mockup), ფონის მოსაშორებელი და სოციალური ქსელებისთვის უსაფრთხო ზონების შესამოწმებელი', 'Six free tools in the browser: DPI calculator, resizer, T-shirt mockup, background remover and a social safe zone checker', 'Шесть бесплатных инструментов в браузере: DPI-калькулятор, изменение размера, мокап футболки, удаление фона и безопасная зона для соцсетей'],
+        ['სრული კონფიდენციალურობა: თქვენი ფაილები ბრაუზერს არ სცდება — არაფერი იტვირთება სერვერზე', 'Files never leave your browser: no backend, no uploads', 'Файлы никуда не загружаются: всё работает в браузере'],
+        ['ფონის მოცილება ნაპირის დამუშავებით, რომ გამჭვირვალე PNG-ზე ღია „ჰალო“ არ დარჩეს', 'Background removal with edge matting, so no light halo is left on transparent PNGs', 'Удаление фона с обработкой краёв, чтобы на прозрачном PNG не оставалось светлого ореола'],
+        ['PNG შაბლონები ჩამოსატვირთად, სტატიკური გვერდები და SEO: title, canonical, JSON-LD, sitemap', 'Downloadable PNG templates, static pages and SEO: titles, canonical, JSON-LD, sitemap', 'PNG-шаблоны для скачивания, статические страницы и SEO: title, canonical, JSON-LD, sitemap']
       ]
     }
   ],

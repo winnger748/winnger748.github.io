@@ -127,7 +127,7 @@
     $('statement').innerHTML = t('statement').split(' ').map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(' ');
 
     $('cases').innerHTML = D.projects.map(function (c, i) {
-      return '<article class="case" style="--i:' + i + ';--bg:' + c.bg + ';--fg:' + c.fg + '">' +
+      return '<article class="case' + (c.long ? ' case-long' : '') + '" style="--i:' + i + ';--bg:' + c.bg + ';--fg:' + c.fg + '">' +
         '<div class="case-text">' +
         '<p class="case-kind">' + p(c.kind) + '</p>' +
         '<h3>' + esc(c.name) + '</h3>' +
