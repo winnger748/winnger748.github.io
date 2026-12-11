@@ -109,26 +109,28 @@ window.WINNGER = {
     },
     {
       name: 'Nital.app',
-      long: true,
       url: 'https://www.nital.app',
       site: 'nital.app',
       image: 'assets/shots/nital.webp',
       bg: '#A8C5DA',
       fg: '#240B18',
       kind: ['Print-on-demand ცნობარი და ხელსაწყოები', 'Print-on-demand reference and tools', 'Справочник и инструменты для print-on-demand'],
-      summary: ['ერთსა და იმავე მაისურს სხვადასხვა პლატფორმაზე ბეჭდვის განსხვავებული ზომები აქვს. აქ ყველა ზუსტი მონაცემი თავისი წყაროთი და თარიღითაა თავმოყრილი, ასე რომ, ზეპირად ვარაუდი აღარ მოგიწევთ', 'The same T-shirt has a different print area at every provider. Here the exact size sits next to its source and date, so guessing is retired', 'У одной и той же футболки у каждого провайдера своя область печати. Здесь точный размер лежит рядом с источником и датой, так что гадать не придётся'],
+      summary: ['ბეჭდვის არეების ზუსტი ზომები ერთ ადგილას. „მგონი 14 ინჩია“ აღარ გჭირდებათ', 'Exact print areas in one place. “I think it’s 14 inches” is retired', 'Точные области печати в одном месте. «Кажется, 14 дюймов» уходит на пенсию'],
       tags: ['Astro', 'TypeScript', 'Canvas', 'SEO'],
       metrics: [
-        ['55', ['გვერდი', 'pages', 'страниц']],
-        ['6', ['უფასო ხელსაწყო', 'free tools', 'бесплатных инструментов']],
-        ['5', ['პლატფორმა', 'providers', 'провайдеров']]
+        ['4 × 100', ['Lighthouse', 'Lighthouse', 'Lighthouse']],
+        ['1.1', ['წამი მობილურზე', 'seconds on mobile', 'секунды на мобильном']],
+        ['275', ['გვერდი', 'pages', 'страниц']],
+        ['55', ['პროდუქტი', 'products', 'продуктов']],
+        ['5', ['პლატფორმა', 'providers', 'провайдеров']],
+        ['6', ['უფასო ხელსაწყო', 'free tools', 'бесплатных инструментов']]
       ],
       points: [
-        ['10 პროდუქტი და 5 პლატფორმა: ყველა ციფრს თან ახლავს წყაროს ბმული და განახლების თარიღი', '10 products and 5 providers: every number has a source link and a date', '10 продуктов и 5 провайдеров: у каждой цифры есть ссылка на источник и дата'],
-        ['6 უფასო ინსტრუმენტი პირდაპირ ბრაუზერში: DPI კალკულატორი, ფოტოს ზომის შესაცვლელი, მაისურზე დიზაინის მოსარგები (Mockup), ფონის მოსაშორებელი და სოციალური ქსელებისთვის უსაფრთხო ზონების შესამოწმებელი', 'Six free tools in the browser: DPI calculator, resizer, T-shirt mockup, background remover and a social safe zone checker', 'Шесть бесплатных инструментов в браузере: DPI-калькулятор, изменение размера, мокап футболки, удаление фона и безопасная зона для соцсетей'],
-        ['სრული კონფიდენციალურობა: თქვენი ფაილები ბრაუზერს არ სცდება — არაფერი იტვირთება სერვერზე', 'Files never leave your browser: no backend, no uploads', 'Файлы никуда не загружаются: всё работает в браузере'],
-        ['ფონის მოცილება ნაპირის დამუშავებით, რომ გამჭვირვალე PNG-ზე ღია „ჰალო“ არ დარჩეს', 'Background removal with edge matting, so no light halo is left on transparent PNGs', 'Удаление фона с обработкой краёв, чтобы на прозрачном PNG не оставалось светлого ореола'],
-        ['PNG შაბლონები ჩამოსატვირთად, სტატიკური გვერდები და SEO: title, canonical, JSON-LD, sitemap', 'Downloadable PNG templates, static pages and SEO: titles, canonical, JSON-LD, sitemap', 'PNG-шаблоны для скачивания, статические страницы и SEO: title, canonical, JSON-LD, sitemap']
+        ['55 პროდუქტი 5 პლატფორმაზე: მაისურები, ჰუდები, ჭიქები, ჩანთები, ქუდები', '55 products across 5 providers: tees, hoodies, mugs, bags, caps', '55 продуктов у 5 провайдеров: футболки, худи, кружки, сумки, кепки'],
+        ['ყველა ზომას წყაროს ბმული და თარიღი აქვს', 'Every size has a source link and a date', 'У каждого размера есть ссылка на источник и дата'],
+        ['ექვსი უფასო ხელსაწყო ბრაუზერში, რეგისტრაციის გარეშე', 'Six free tools in the browser, no sign-up', 'Шесть бесплатных инструментов в браузере, без регистрации'],
+        ['ჩამოსატვირთი PNG შაბლონები ზუსტი ზომით', 'Downloadable PNG templates at the exact size', 'PNG-шаблоны для скачивания в точном размере'],
+        ['ფაილები ბრაუზერიდან არსად მიდის', 'Files never leave your browser', 'Файлы не покидают браузер']
       ]
     }
   ],
@@ -219,9 +221,9 @@ window.WINNGER = {
 
   /* ---------- ტექნოლოგიები ---------- */
   stack: [
-    { color: '#FF6A45', title: ['Frontend', 'Frontend', 'Frontend'], items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion'] },
+    { color: '#FF6A45', title: ['Frontend', 'Frontend', 'Frontend'], items: ['TypeScript', 'JavaScript', 'React', 'Next.js', 'Astro', 'Tailwind CSS', 'Framer Motion'] },
     { color: '#F7A58C', title: ['Backend', 'Backend', 'Backend'], items: ['Node.js', 'PHP', 'REST API', 'Webhooks', 'WebSockets'] },
-    { color: '#E6BFC6', title: ['მონაცემები', 'Data', 'Данные'], items: ['PostgreSQL', 'MySQL', 'Redis', 'Supabase'] },
+    { color: '#E6BFC6', title: ['მონაცემები', 'Data', 'Данные'], items: ['PostgreSQL', 'MySQL', 'Redis', 'Supabase', 'Firebase'] },
     { color: '#C9C4D8', title: ['ინფრასტრუქტურა', 'Infrastructure', 'Инфраструктура'], items: ['Docker', 'Linux', 'Nginx', 'GitHub Actions (CI/CD)', 'AWS', 'Vercel'] },
     { color: '#A8C5DA', title: ['ხარისხი', 'Quality', 'Качество'], items: ['Git', 'Vitest', 'Playwright', 'Sentry', 'OWASP'] }
   ],
